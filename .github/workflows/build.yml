@@ -1,0 +1,45 @@
+name: Build NeptunSystems plugins
+
+on:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*' ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Build all plugins
+        run: mvn -B -ntp clean package
+
+      - name: Collect plugin JARs
+        run: |
+          mkdir -p build-artifacts
+          find . -path '*/target/*.jar' -not -name 'original-*' -not -name '*-sources.jar' -not -name '*-javadoc.jar' -exec cp {} build-artifacts/ \;
+          ls -la build-artifacts
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NeptunSystems-Plugin-JARs
+          path: build-artifacts/*.jar
+          if-no-files-found: error
+
+      # A tag like v1.0.0 publishes the JARs as a GitHub release
+      - name: Create release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: build-artifacts/*.jar
