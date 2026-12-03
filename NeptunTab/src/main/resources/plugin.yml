@@ -1,0 +1,14 @@
+name: NeptunTab
+version: 1.0.0
+main: de.neptun.tab.NeptunTab
+api-version: '1.21'
+author: Neptun
+description: Eigene MiniMessage-TAB-Header und Footer pro Welt
+commands:
+  ntab:
+    description: NeptunTab Verwaltung
+    usage: /ntab reload
+    permission: neptuntab.admin
+permissions:
+  neptuntab.admin:
+    default: op

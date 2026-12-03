@@ -1,0 +1,16 @@
+name: NeptunBook
+version: 1.0.0
+main: de.neptun.book.NeptunBook
+api-version: '1.21'
+author: Neptun
+softdepend: [NeptunAccess]
+description: Write a book and turn it into a command. /book add rules creates /rules.
+commands:
+  book:
+    description: Create, edit and delete book commands
+    usage: /book <add|edit|delete|list> [name]
+    permission: neptunbook.admin
+permissions:
+  neptunbook.admin:
+    description: Manage the book commands
+    default: op

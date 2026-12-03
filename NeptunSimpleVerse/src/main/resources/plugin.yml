@@ -1,0 +1,44 @@
+name: SimpleVerse
+version: 1.1.0
+main: de.simpleverse.SimpleVerse
+api-version: "1.21"
+load: POSTWORLD
+description: Simple Multiverse with separate inventories, ops, gamemodes and portals per world
+softdepend: [LuckPerms]
+commands:
+  mv:
+    description: World management (admins) / go to a world (everyone)
+    aliases: [sv, simpleverse]
+  mvtp:
+    description: Teleport to a world
+    aliases: [move, wtp]
+    permission: simpleverse.tp
+  svtp:
+    description: Go to a world
+    permission: simpleverse.svtp
+  tp:
+    description: Teleport (also to worlds)
+    aliases: [teleport]
+    permission: simpleverse.tp
+  lobby:
+    description: Go to the lobby
+    permission: simpleverse.lobby
+  spawn:
+    description: Go to the spawn of the current world
+    permission: simpleverse.lobby
+  setlobby:
+    description: Set the lobby
+    permission: simpleverse.admin
+permissions:
+  simpleverse.admin:
+    default: op
+  simpleverse.owner:
+    default: false
+  simpleverse.tp:
+    default: op
+  simpleverse.tp.others:
+    default: op
+  simpleverse.lobby:
+    default: true
+  simpleverse.svtp:
+    default: true

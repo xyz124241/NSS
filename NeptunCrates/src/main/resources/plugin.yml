@@ -1,0 +1,16 @@
+name: NeptunCrates
+version: 1.0.0
+main: de.neptun.crates.NeptunCrates
+api-version: '1.21'
+author: Neptun
+description: Own crates plugin - rewards, keys, many idle particle shapes and opening animations, all in menus
+commands:
+  ncrates:
+    description: Crates menu
+    usage: /ncrates [key <player> <crate> [amount]|reload]
+    aliases: [crates]
+    permission: neptuncrates.admin
+permissions:
+  neptuncrates.admin:
+    description: Manage crates and give keys
+    default: op

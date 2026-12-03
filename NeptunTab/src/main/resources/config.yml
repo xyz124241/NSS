@@ -1,0 +1,20 @@
+refresh-ticks: 40
+default:
+  header:
+    - "<gradient:#00cfff:#ffffff><bold>NEPTUN SMP</bold></gradient>"
+    - "<gray>Willkommen <white><player></white>!"
+  footer:
+    - "<gray>Welt: <aqua><world>"
+    - "<gray>Online: <white><online>/<max>"
+worlds:
+  lobby:
+    header:
+      - "<gradient:#00cfff:#ffffff><bold>NEPTUN LOBBY</bold></gradient>"
+      - "<gray>Spieler: <white><player>"
+    footer:
+      - "<aqua>Viel Spaß!"
+  pvp:
+    header:
+      - "<gradient:#ff3333:#ffaa00><bold>NEPTUN PVP</bold></gradient>"
+    footer:
+      - "<gray>Online: <white><online>/<max>"

@@ -1,0 +1,19 @@
+name: NeptunAccess
+version: 1.0.0
+main: de.neptun.access.NeptunAccess
+api-version: '1.21'
+author: Neptun
+description: Decide per world category which plugins' commands players may use. Everything is off until you allow it.
+commands:
+  naccess:
+    description: Plugin and command access menu
+    usage: /naccess [reload]
+    aliases: [access]
+    permission: neptunaccess.admin
+permissions:
+  neptunaccess.admin:
+    description: Use the access menu
+    default: op
+  neptunaccess.bypass:
+    description: Can use every command everywhere
+    default: op

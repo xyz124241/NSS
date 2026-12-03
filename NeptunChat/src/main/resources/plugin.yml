@@ -1,0 +1,18 @@
+name: NeptunChat
+version: 1.0.0
+main: de.neptun.chat.NeptunChat
+api-version: '1.21'
+author: Neptun
+description: Chat protection - spam limit and blocked words, all editable in a menu
+commands:
+  nchat:
+    description: Open the chat protection menu
+    usage: /nchat [reload]
+    permission: neptunchat.admin
+permissions:
+  neptunchat.admin:
+    description: Use /nchat
+    default: op
+  neptunchat.bypass:
+    description: Not affected by the spam limit and word filter
+    default: op
